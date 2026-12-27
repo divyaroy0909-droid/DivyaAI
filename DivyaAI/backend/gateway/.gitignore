@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contains MongoDB URI, API keys, ports)
+.env
+.env.local
+.env.*.local
+
+# Firebase Admin private key (NEVER commit this)
+serviceAccountKey.json
+*firebase-adminsdk*.json
+
+# Build outputs
+dist/
+build/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
