@@ -1,23 +1,35 @@
-import dns from 'dns';
 
-dns.setServers(['8.8.8.8', '8.8.4.4']);
-import express from "express"
-import dotenv from "dotenv"
-import connectDb from "./config/db.js"
-import router from './routes/auth.route.js';
+import dns from "dns";
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
-dotenv.config()
+import express from "express";
+import dotenv from "dotenv";
+import connectDb from "./config/db.js";
+import router from "./routes/auth.route.js";
 
-const port = process.env.PORT
+dotenv.config();
 
-const app = express()
-app.use(express.json())
-app.use("/" , router)
+const app = express();
+const port = process.env.PORT || 5001;
 
-app.get("/" , (req,res)=>{
-    res.json({message : "hello from auth"})
-})
-app.listen(port, ()=>{
-    console.log(`auth started at ${port}`)
-    connectDb()
-})
+app.use(express.json());
+app.use("/", router);
+
+app.get("/", (req, res) => {
+    res.json({ message: "hello from auth" });
+});
+
+const startServer = async () => {
+    try {
+        await connectDb();
+
+        app.listen(port, () => {
+            console.log(`Auth service started at ${port}`);
+        });
+    } catch (error) {
+        console.error("Auth service startup failed:", error);
+        process.exit(1);
+    }
+};
+
+startServer();
