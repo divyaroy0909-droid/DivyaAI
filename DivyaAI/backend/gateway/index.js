@@ -7,6 +7,7 @@ import cors from "cors"
 import cookieParser from "cookie-parser";
 import { getCurrentUser } from "../controllers/user.controller.js";
 import protect from "./middleware/auth.middleware.js";
+import { proxyWithHeader } from "./utils/proxyWithHeader.js"
 const port = process.env.PORT;
 
 const app = express();
@@ -18,11 +19,8 @@ app.use(cors({
     credentials:true
 }))
 
-app.use("/api/auth", createProxyMiddleware({
-    target: process.env.AUTH_SERVICE,
-    changeOrigin: true
-}));
-
+app.use("/api/auth",proxy(process.env.AUTH_SERVICE))
+app.use("/api/chat",protect,proxyWithHeader(process.env.CHAT_SERVICE))
 
 app.get("/", (req, res) => {
     res.json({ message: "hello from gateway" });
