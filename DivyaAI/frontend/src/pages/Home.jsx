@@ -76,7 +76,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { setUserdata } from "../../redux/userSlice"
 import SideBar from '../components/SideBar'
 import ChatArea from '../components/ChatArea'
-import Artifact from '../components/Artifact'
+import Artifact from '../components/Artifacts'
 
 function Home() {
     const { userData } = useSelector(state => state.user)
@@ -84,7 +84,7 @@ function Home() {
 
     const handleLogin = async (token) => {
         try {
-            const { data } = await api.post("/api/auth/login", { token })
+            const { data } = await api.post("/auth/login", { token })
             dispatch(setUserdata(data))
         } catch (error) {
             console.log(error)
