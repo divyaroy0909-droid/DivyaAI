@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { createOrder } from '../features/createOrder'
 import { verifyPayment } from '../features/verifyPayment'
 import getCurrentUser from '../features/getCurrentUser'
-import { setUserdata } from '../redux/userSlice'
+import { setUserdata } from "../../redux/userSlice"
 function BillingDrawer({ open, onClose }) {
 
     const { userData } = useSelector(state => state.user)
