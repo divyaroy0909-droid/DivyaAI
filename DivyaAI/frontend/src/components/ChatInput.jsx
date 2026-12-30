@@ -2,9 +2,9 @@ import { BarChart3, Clapperboard, Code2, FileText, FileUser, GitBranch, Globe, I
 import { useEffect, useState } from 'react'
 import sendMessage from '../features/sendMessage'
 import { useDispatch, useSelector } from 'react-redux'
-import { addMessage, setArtifacts, setIsLoading, setMessages } from '../redux/messageSlice'
+import { addMessage, setArtifacts, setIsLoading, setMessages } from "../../redux/messageSlice"
 import { createConversation } from '../features/createConversation'
-import { addConversation, setConvTitle, setSelectedConversation } from '../redux/conversationSlice'
+import { addConversation, setConvTitle, setSelectedConversation } from "../../redux/conversationSlice"
 import { updateConversation } from '../features/updateConversation'
 import { useRef } from 'react'
 
