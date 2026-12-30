@@ -1,13 +1,13 @@
 // import { signInWithPopup } from 'firebase/auth'
 // import React from 'react'
-// import { auth, googleProvider } from '../../utils/firebase'
-// import api from '../../utils/axios'
+// import { auth, googleProvider } from '../utils/firebase'
+// import api from '../utils/axios'
 // import { FcGoogle } from "react-icons/fc";
 // import { useDispatch, useSelector } from 'react-redux';
-// import { setUserdata } from '../redux/userSlice';
+// import { setUserdata } from '../../redux/userSlice';
 // import SideBar from '../components/SideBar';
 // import ChatArea from '../components/ChatArea';
-// import Artifact from '../components/Artifact';
+// import Artifact from '../components/Artifacts';
 
 // function Home() {
 //     const {userData}=useSelector(state=>state.user)
