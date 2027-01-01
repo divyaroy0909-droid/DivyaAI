@@ -17,7 +17,6 @@ if(state.file.mimetype==="application/pdf"){
       agent:"pdfRag"
     }
   }
-
     if(state.file.mimetype.startsWith("image/")){
     return {
       ...state,
